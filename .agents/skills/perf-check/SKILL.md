@@ -1,6 +1,6 @@
 ---
 name: perf-check
-description: Measure release build performance metrics on device: APK size, cold start (am start -W), PSS memory (dumpsys meminfo), and idle CPU, then record in docs/PERFORMA.md.
+description: Measure release build performance metrics on device: APK size, cold start (am start -W), PSS memory (dumpsys meminfo), and idle CPU, then record in docs/performance.md.
 ---
 
 # Performance Check
@@ -36,4 +36,4 @@ adb -s <serial> shell top -b -n 3 -d 2 -p "$(adb -s <serial> shell pidof -s com.
 Confirm zero polling, recurring timers, or active wake locks (`adb -s <serial> shell dumpsys power | grep -i tactile`).
 
 ## 5. Reporting
-Record raw measurements (device, Android version, date, raw numbers, pass/fail status) in `docs/PERFORMA.md`. Never silently alter targets if a metric misses.
+Record raw measurements (device, Android version, date, raw numbers, pass/fail status) in `docs/performance.md`. Never silently alter targets if a metric misses.

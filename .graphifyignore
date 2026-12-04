@@ -7,4 +7,5 @@ build/
 *.jks
 *.keystore
 local.properties
+keystore.properties
 graphify-out/

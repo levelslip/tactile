@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tactile_bg">#121417</color>
+    <color name="tactile_surface">#1E222A</color>
+    <color name="tactile_surface_alt">#2A303B</color>
+    <color name="tactile_overlay_bg">#E61E222A</color>
+    <color name="tactile_border">#333A46</color>
+    <color name="tactile_text_primary">#F1F3F5</color>
+    <color name="tactile_text_secondary">#9AA0A6</color>
+    <color name="tactile_accent">#8AB4F8</color>
+    <color name="tactile_ok_bg">#163626</color>
+    <color name="tactile_ok_text">#5CE09A</color>
+    <color name="tactile_warn_bg">#362A14</color>
+    <color name="tactile_warn_text">#FFD166</color>
+</resources>

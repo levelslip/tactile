@@ -18,5 +18,6 @@ local.properties
 *.aab
 *.jks
 *.keystore
+keystore.properties
 graphify-out/
 tmp/

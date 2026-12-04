@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.PixelFormat
 import android.os.IBinder
-import android.os.SystemClock
 import android.provider.Settings
 import android.view.Gravity
 import android.view.MotionEvent
@@ -20,7 +19,7 @@ import kotlin.math.roundToInt
 
 /**
  * Foreground service active only while Persistent Notification or Floating Overlay Button is enabled.
- * Hosts the TYPE_APPLICATION_OVERLAY floating button and mini-panel when permitted.
+ * Hosts the TYPE_APPLICATION_OVERLAY floating button and replacement + / - mini-panel when permitted.
  */
 class OverlayService : Service() {
 
@@ -34,7 +33,6 @@ class OverlayService : Service() {
     private var panelWrapperView: FrameLayout? = null
     private var panelParams: WindowManager.LayoutParams? = null
     private var snapAnimator: ValueAnimator? = null
-    private var lastOutsideDismissUptimeMs: Long = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -274,9 +272,6 @@ class OverlayService : Service() {
             hideMiniPanel()
             return
         }
-        if (SystemClock.uptimeMillis() - lastOutsideDismissUptimeMs < OUTSIDE_DISMISS_DEBOUNCE_MS) {
-            return
-        }
         showMiniPanel()
     }
 
@@ -288,7 +283,6 @@ class OverlayService : Service() {
         val wrapper = object : FrameLayout(this) {
             override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
                 if (ev.actionMasked == MotionEvent.ACTION_OUTSIDE) {
-                    lastOutsideDismissUptimeMs = SystemClock.uptimeMillis()
                     hideMiniPanel()
                     return true
                 }
@@ -325,8 +319,7 @@ class OverlayService : Service() {
             buttonPos = OverlayPosition(btnParams.x, btnParams.y),
             buttonSizePx = btnParams.width,
             panelWidthPx = wrapper.measuredWidth,
-            panelHeightPx = wrapper.measuredHeight,
-            gapPx = dpToPx(PANEL_GAP_DP)
+            panelHeightPx = wrapper.measuredHeight
         )
 
         val params = WindowManager.LayoutParams(
@@ -350,7 +343,10 @@ class OverlayService : Service() {
             windowManager.addView(wrapper, params)
             panelWrapperView = wrapper
             panelParams = params
-            floatingButtonView?.setPanelOpen(true)
+            floatingButtonView?.apply {
+                setPanelOpen(true)
+                visibility = View.GONE
+            }
         } catch (_: RuntimeException) {
             hideMiniPanel()
         }
@@ -366,8 +362,7 @@ class OverlayService : Service() {
             buttonPos = OverlayPosition(bParams.x, bParams.y),
             buttonSizePx = bParams.width,
             panelWidthPx = wrapper.width.takeIf { it > 0 } ?: wrapper.measuredWidth,
-            panelHeightPx = wrapper.height.takeIf { it > 0 } ?: wrapper.measuredHeight,
-            gapPx = dpToPx(PANEL_GAP_DP)
+            panelHeightPx = wrapper.height.takeIf { it > 0 } ?: wrapper.measuredHeight
         )
         pParams.x = pos.x
         pParams.y = pos.y
@@ -378,7 +373,10 @@ class OverlayService : Service() {
         val wrapper = panelWrapperView
         panelWrapperView = null
         panelParams = null
-        floatingButtonView?.setPanelOpen(false)
+        floatingButtonView?.apply {
+            visibility = View.VISIBLE
+            setPanelOpen(false)
+        }
         if (wrapper != null) {
             safeRemoveView(wrapper)
         }
@@ -456,9 +454,7 @@ class OverlayService : Service() {
         const val ACTION_VOLUME_DOWN = "com.tactile.volume.action.VOLUME_DOWN"
 
         private const val EDGE_MARGIN_DP = 8
-        private const val PANEL_GAP_DP = 10
         private const val SNAP_ANIM_DURATION_MS = 180L
-        private const val OUTSIDE_DISMISS_DEBOUNCE_MS = 250L
 
         fun shouldRun(
             notificationEnabled: Boolean,

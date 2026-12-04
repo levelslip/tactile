@@ -2,7 +2,6 @@ package com.tactile.volume
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -11,33 +10,10 @@ import android.provider.Settings
 import android.widget.Toast
 
 /**
- * Safely navigates to system permission screens and ColorOS 11.1 (OPPO) power/autostart
- * pages, always falling back to standard App Info when vendor intents are unavailable.
+ * Safely navigates to system permission and battery screens, falling back to
+ * standard App Info whenever a device settings screen is unavailable.
  */
 object ColorOsNavigator {
-
-    private val AUTO_LAUNCH_COMPONENTS = listOf(
-        ComponentName(
-            "com.coloros.safecenter",
-            "com.coloros.safecenter.permission.startup.StartupAppListActivity"
-        ),
-        ComponentName(
-            "com.coloros.safecenter",
-            "com.coloros.safecenter.startupapp.StartupAppListActivity"
-        ),
-        ComponentName(
-            "com.oplus.safecenter",
-            "com.oplus.safecenter.permission.startup.StartupAppListActivity"
-        ),
-        ComponentName(
-            "com.oppo.safe",
-            "com.oppo.safe.permission.startup.StartupAppListActivity"
-        ),
-        ComponentName(
-            "com.coloros.oppoguardelf",
-            "com.coloros.powermanager.fuelgaue.PowerConsumptionActivity"
-        )
-    )
 
     fun canDrawOverlays(context: Context): Boolean = Settings.canDrawOverlays(context)
 
@@ -63,17 +39,6 @@ object ColorOsNavigator {
         if (!tryStartActivity(context, intent)) {
             openAppInfo(context)
         }
-    }
-
-    fun openAutoLaunchSettings(context: Context) {
-        for (component in AUTO_LAUNCH_COMPONENTS) {
-            val intent = Intent().setComponent(component)
-            if (tryStartActivity(context, intent)) {
-                return
-            }
-        }
-        Toast.makeText(context, R.string.coloros_fallback_app_info, Toast.LENGTH_LONG).show()
-        openAppInfo(context)
     }
 
     fun openAppInfo(context: Context) {

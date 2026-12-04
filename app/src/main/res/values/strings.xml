@@ -33,14 +33,6 @@
     <string name="status_optimized">Optimized</string>
     <string name="btn_open_settings">Open</string>
 
-    <string name="tile_guide_title">Quick Settings Tile (Android 11)</string>
-    <string name="tile_guide_body">Android 11 cannot add tiles automatically. Pull down Quick Settings twice, tap the Edit (pencil) icon, and drag \"Media Volume\" into your active tiles. Tile-only mode runs zero background services.</string>
-
-    <string name="coloros_guide_title">ColorOS 11.1 Checklist (OPPO A54)</string>
-    <string name="coloros_guide_body">ColorOS aggressively stops background services. Verify these settings on your phone:\n1. Allow Auto-launch (App Info -&gt; Battery usage / App management)\n2. Allow background activity (Battery usage)\n3. Battery optimization -&gt; Don\'t optimize\n4. Allow Display over other apps\n5. Lock Tactile Volume in Recent Apps\n\nNote: These settings reduce kills, though ColorOS may still stop services on aggressive memory cleanup.</string>
-    <string name="btn_auto_launch_settings">Auto-launch</string>
-    <string name="btn_app_info">App Info</string>
-
     <string name="notif_channel_name">Volume Controls</string>
     <string name="notif_channel_description">Low-priority persistent notification with quick Volume Up and Down controls</string>
     <string name="notif_title">Media Volume</string>
@@ -49,6 +41,5 @@
     <string name="notif_action_up">Up</string>
     <string name="floating_button_desc">Tactile Volume floating button</string>
     <string name="overlay_permission_hint">Android 11 opens the full app list. Find Tactile Volume and enable \"Display over other apps\".</string>
-    <string name="coloros_fallback_app_info">Opened App Info — check Auto-launch and Battery usage there.</string>
     <string name="settings_unavailable">Unable to open system settings screen.</string>
 </resources>

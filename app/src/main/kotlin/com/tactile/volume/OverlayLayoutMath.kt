@@ -19,7 +19,7 @@ data class OverlayPosition(
 
 /**
  * Pure geometry helpers for clamping, edge-snapping, rotation-safe positioning,
- * and mini-panel placement inside screen safe bounds.
+ * and placing the replacement + / - mini-panel inside screen safe bounds.
  */
 object OverlayLayoutMath {
 
@@ -76,24 +76,22 @@ object OverlayLayoutMath {
         return side to yRatio
     }
 
+    /**
+     * Places the + / - mini-panel directly on the snapped edge in place of the hidden button,
+     * aligned vertically with the button center and clamped to safe screen bounds.
+     */
     fun computePanelPosition(
         bounds: OverlaySafeBounds,
         buttonPos: OverlayPosition,
         buttonSizePx: Int,
         panelWidthPx: Int,
-        panelHeightPx: Int,
-        gapPx: Int
+        panelHeightPx: Int
     ): OverlayPosition {
         val buttonCenterX = buttonPos.x + buttonSizePx / 2f
         val boundsCenterX = (bounds.left + bounds.right) / 2f
-        val rawX = if (buttonCenterX < boundsCenterX) {
-            buttonPos.x + buttonSizePx + gapPx
-        } else {
-            buttonPos.x - gapPx - panelWidthPx
-        }
         val minX = bounds.left
         val maxX = (bounds.right - panelWidthPx).coerceAtLeast(minX)
-        val x = rawX.coerceIn(minX, maxX)
+        val x = if (buttonCenterX < boundsCenterX) minX else maxX
 
         val rawY = buttonPos.y + buttonSizePx / 2 - panelHeightPx / 2
         val minY = bounds.top

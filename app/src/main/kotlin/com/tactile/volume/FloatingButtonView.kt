@@ -2,6 +2,7 @@ package com.tactile.volume
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.ColorStateList
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -56,6 +57,8 @@ class FloatingButtonView(
         setBackgroundResource(R.drawable.bg_floating_button)
 
         iconView.setImageResource(R.drawable.ic_tile_volume)
+        iconView.imageTintList =
+            ColorStateList.valueOf(context.getColor(R.color.tactile_text_primary))
         iconView.scaleType = ImageView.ScaleType.FIT_CENTER
         addView(
             iconView,

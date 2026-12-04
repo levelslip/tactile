@@ -36,23 +36,23 @@ class OverlayLayoutMathTest {
     }
 
     @Test
-    fun `computePanelPosition opens inward from snapped edge and stays within vertical bounds`() {
+    fun `computePanelPosition replaces button flush at snapped edge and stays within vertical bounds`() {
         val size = 104
-        val panelW = 300
+        val panelW = 200
         val panelH = 260
-        val gap = 20
 
         val rightButton = OverlayPosition(x = 600, y = 700)
-        val panelFromRight = OverlayLayoutMath.computePanelPosition(
-            portraitBounds, rightButton, size, panelW, panelH, gap
+        val panelAtRight = OverlayLayoutMath.computePanelPosition(
+            portraitBounds, rightButton, size, panelW, panelH
         )
-        assertEquals(600 - gap - panelW, panelFromRight.x)
+        assertEquals(portraitBounds.right - panelW, panelAtRight.x)
+        assertEquals(700 + size / 2 - panelH / 2, panelAtRight.y)
 
         val leftButton = OverlayPosition(x = 16, y = 1410)
-        val panelFromLeft = OverlayLayoutMath.computePanelPosition(
-            portraitBounds, leftButton, size, panelW, panelH, gap
+        val panelAtLeft = OverlayLayoutMath.computePanelPosition(
+            portraitBounds, leftButton, size, panelW, panelH
         )
-        assertEquals(16 + size + gap, panelFromLeft.x)
-        assertEquals(1520 - panelH, panelFromLeft.y)
+        assertEquals(portraitBounds.left, panelAtLeft.x)
+        assertEquals(portraitBounds.bottom - panelH, panelAtLeft.y)
     }
 }

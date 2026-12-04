@@ -132,12 +132,6 @@ class SettingsActivity : Activity() {
         findViewById<Button>(R.id.btn_open_battery_settings).setOnClickListener {
             ColorOsNavigator.openBatteryOptimizationSettings(this)
         }
-        findViewById<Button>(R.id.btn_open_auto_launch).setOnClickListener {
-            ColorOsNavigator.openAutoLaunchSettings(this)
-        }
-        findViewById<Button>(R.id.btn_open_app_info).setOnClickListener {
-            ColorOsNavigator.openAppInfo(this)
-        }
     }
 
     private fun refreshUi(hasOverlayPermission: Boolean) {
