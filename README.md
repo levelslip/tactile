@@ -2,7 +2,10 @@
 
 Lightweight native Android utility (`com.tactile.volume`) to trigger Media volume (`STREAM_MUSIC`) Up / Down steps and open Android's native system volume slider from anywhere without pressing physical hardware buttons.
 
-Designed specifically for **OPPO A54 (`CPH2239`) / Android 11 (ColorOS 11.1)** with **zero third-party runtime dependencies**, **zero AndroidX/Compose bloat**, **zero internet permission**, **zero polling or wake locks**, and a **~101 KB** signed release APK.
+Designed specifically for **OPPO A54 (`CPH2239`) / Android 11 (ColorOS 11.1)** with **zero third-party runtime dependencies**, **zero AndroidX/Compose bloat**, **zero internet permission**, **zero polling or wake locks**, an embedded **ART Baseline Profile** (`assets/dexopt/baseline.prof`), and a **~103 KB** signed release APK.
+
+- **Repository:** <https://github.com/levelslip/tactile>
+- **License:** [MIT License](LICENSE) (`Copyright (c) 2026 levelslip`)
 
 ## Entry Points
 
@@ -53,9 +56,11 @@ mise run test
 mise run build-debug
 ```
 
-### Release Signing & Release Build
+### Release Signing & Local Build
 
-Release builds enable R8 full mode and resource shrinking (`app/build.gradle.kts`). Signing credentials are read from a gitignored `keystore.properties` file in the repository root pointing to a keystore stored outside the repository (e.g., `~/.local/share/tactile-volume/tactile-release.jks`):
+Release builds enable R8 full mode, resource shrinking, and ART Baseline Profile compilation (`app/src/main/baseline-prof.txt`), while excluding Play dependency metadata (`dependenciesInfo { includeInApk = false }`) for FOSS/F-Droid compatibility.
+
+Signing credentials are read from a gitignored `keystore.properties` file in the repository root pointing to a keystore stored outside the repository (when omitted—such as in CI or F-Droid source builds—`assembleRelease` produces an unsigned APK cleanly):
 
 ```properties
 storeFile=/path/to/tactile-release.jks
@@ -73,6 +78,41 @@ mise run build-release
 adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 ```
 
+## GitHub Releases & F-Droid Preparation
+
+- **GitHub Actions CI/Release ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** Runs `testDebugUnitTest`, `assembleDebug`, and `assembleRelease` on every push and PR. Pushing a `v*` tag (`v0.1.0`) creates a GitHub Release; configure optional repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` to publish signed APKs automatically.
+- **Fastlane / F-Droid Metadata:** Store listing metadata (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/1.txt`, `icon.png`, and `720x1600` phone screenshots) is maintained in [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/).
+- **F-Droid (`fdroiddata`) Recipe Reference (`metadata/com.tactile.volume.yml`):**
+
+```yaml
+Categories:
+  - System
+License: MIT
+AuthorName: levelslip
+SourceCode: https://github.com/levelslip/tactile
+IssueTracker: https://github.com/levelslip/tactile/issues
+
+RepoType: git
+Repo: https://github.com/levelslip/tactile.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1
+```
+
 ## Performance
 
-See [`docs/performance.md`](docs/performance.md) for measured release metrics, APK breakdown, and physical device verification status.
+See [`docs/performance.md`](docs/performance.md) for measured release metrics on physical hardware (`OPPO A54 / CPH2239`) and emulator reference numbers.
+
+## License
+
+Licensed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.

@@ -64,6 +64,12 @@ android {
         // Distributed via direct APK sideloading rather than Google Play Store.
         disable += "ExpiredTargetSdkVersion"
     }
+
+    dependenciesInfo {
+        // Excluded for reproducible FOSS builds (F-Droid).
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 kotlin {

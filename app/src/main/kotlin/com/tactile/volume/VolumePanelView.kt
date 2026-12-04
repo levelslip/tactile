@@ -24,7 +24,6 @@ class VolumePanelView @JvmOverloads constructor(
     private var onRequestClose: (() -> Unit)? = null
     private var onVolumeAdjusted: (() -> Unit)? = null
 
-    private val panelRoot: LinearLayout
     private val headerRow: View
     private val closeButton: ImageButton
     private val volumeUpButton: View
@@ -34,9 +33,9 @@ class VolumePanelView @JvmOverloads constructor(
 
     init {
         orientation = VERTICAL
+        setBackgroundResource(R.drawable.bg_volume_panel)
         LayoutInflater.from(context).inflate(R.layout.view_volume_panel, this, true)
 
-        panelRoot = findViewById(R.id.layout_panel_root)
         headerRow = findViewById(R.id.layout_panel_header)
         closeButton = findViewById(R.id.btn_panel_close)
         volumeUpButton = findViewById(R.id.btn_volume_up)
@@ -78,15 +77,15 @@ class VolumePanelView @JvmOverloads constructor(
         volumeDownLabel.visibility = labelVisibility
 
         if (showLabels) {
-            panelRoot.minimumWidth = dpToPx(STANDARD_MIN_WIDTH_DP)
+            minimumWidth = dpToPx(STANDARD_MIN_WIDTH_DP)
             val pad = dpToPx(STANDARD_PADDING_DP)
-            panelRoot.setPadding(pad, pad, pad, pad)
+            setPadding(pad, pad, pad, pad)
             updateButtonDimensions(volumeUpButton, LayoutParams.MATCH_PARENT, STANDARD_BTN_HEIGHT_DP, 0)
             updateButtonDimensions(volumeDownButton, LayoutParams.MATCH_PARENT, STANDARD_BTN_HEIGHT_DP, STANDARD_GAP_DP)
         } else {
-            panelRoot.minimumWidth = 0
+            minimumWidth = 0
             val pad = dpToPx(COMPACT_PADDING_DP)
-            panelRoot.setPadding(pad, pad, pad, pad)
+            setPadding(pad, pad, pad, pad)
             val compactSize = dpToPx(COMPACT_BTN_SIZE_DP)
             updateButtonDimensions(volumeUpButton, compactSize, COMPACT_BTN_SIZE_DP, 0)
             updateButtonDimensions(volumeDownButton, compactSize, COMPACT_BTN_SIZE_DP, COMPACT_GAP_DP)

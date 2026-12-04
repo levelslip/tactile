@@ -1,0 +1,5 @@
+Initial release (v0.1.0):
+- Media volume (+ / -) triggers using Android's native system volume UI.
+- Floating overlay button with edge snap, size/opacity controls, and + / - replacement popup.
+- Silent persistent notification controls and standalone Quick Settings tile.
+- Optional Start After Reboot auto-restore and Day/Night Material Theme UI.

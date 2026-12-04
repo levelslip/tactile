@@ -26,6 +26,11 @@ class SettingsActivity : Activity() {
 
     private var isProgrammaticUiUpdate = false
     private var pendingOverlayEnable = false
+    private val deferredServiceSync = Runnable {
+        if (!isFinishing && !isDestroyed) {
+            OverlayService.sync(applicationContext)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,7 +69,14 @@ class SettingsActivity : Activity() {
             }
         }
         refreshUi(hasOverlayPermission)
-        OverlayService.sync(applicationContext)
+        // Defer service sync until after the first frame so startup rendering is unblocked.
+        window.decorView.removeCallbacks(deferredServiceSync)
+        window.decorView.post(deferredServiceSync)
+    }
+
+    override fun onDestroy() {
+        window.decorView.removeCallbacks(deferredServiceSync)
+        super.onDestroy()
     }
 
     private fun bindEntryPointListeners() {

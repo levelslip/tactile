@@ -1,0 +1,1 @@
+Trigger Media volume and Android's native slider without hardware buttons

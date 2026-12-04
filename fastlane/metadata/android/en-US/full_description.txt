@@ -1,0 +1,11 @@
+Tactile Volume is a lightweight, zero-bloat utility that triggers Media (STREAM_MUSIC) volume steps and opens Android's built-in system volume slider without pressing physical hardware buttons.
+
+Entry points:
+* Floating Button: Draggable circular edge overlay that snaps to the side of the screen, fades when idle, and switches to compact + / - triggers when tapped.
+* Persistent Notification: Silent, low-priority status bar notification with quick Down and Up actions.
+* Quick Settings Tile: Centered Up / Down dialog directly from Quick Settings with zero persistent background service when used alone.
+
+Privacy and efficiency:
+* No internet permission, analytics, tracking, or ads.
+* No AccessibilityService, root access, wake locks, or polling timers.
+* Built natively with Android platform views and Material Theme (Android 11+), producing a ~103 KB release APK.
