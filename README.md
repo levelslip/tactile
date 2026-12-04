@@ -98,16 +98,16 @@ RepoType: git
 Repo: https://github.com/levelslip/tactile.git
 
 Builds:
-  - versionName: 0.1.0 # x-release-please-version
+  - versionName: 1.0.0 # x-release-please-version
     versionCode: 1
-    commit: v0.1.0 # x-release-please-version
+    commit: v1.0.0 # x-release-please-version
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0 # x-release-please-version
+CurrentVersion: 1.0.0 # x-release-please-version
 CurrentVersionCode: 1
 ```
 
