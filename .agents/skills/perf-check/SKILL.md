@@ -18,7 +18,7 @@ Optional APK breakdown: `android analyze app/build/outputs/apk/release/app-relea
 Ensure the process is stopped before measuring:
 ```bash
 adb -s <serial> shell am force-stop com.tactile.volume
-adb -s <serial> shell am start -W -n com.tactile.volume/.MainActivity
+adb -s <serial> shell am start -W -n com.tactile.volume/.SettingsActivity
 ```
 Record `TotalTime` (ms) across at least 3 runs (report median and range).
 

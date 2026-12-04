@@ -2,6 +2,7 @@ package com.tactile.volume
 
 import android.content.Context
 import android.content.SharedPreferences
+import kotlin.math.roundToInt
 
 /**
  * Lightweight SharedPreferences-backed settings storage.
@@ -64,8 +65,32 @@ class AppPrefs(context: Context) {
         const val MIN_BUTTON_SIZE_DP = 40
         const val MAX_BUTTON_SIZE_DP = 72
         const val DEFAULT_BUTTON_SIZE_DP = 52
+        const val SIZE_SEEK_MAX = MAX_BUTTON_SIZE_DP - MIN_BUTTON_SIZE_DP
+
         const val MIN_BUTTON_IDLE_ALPHA = 0.20f
         const val MAX_BUTTON_IDLE_ALPHA = 1.00f
         const val DEFAULT_BUTTON_IDLE_ALPHA = 0.45f
+        const val MIN_IDLE_ALPHA_PERCENT = 20
+        const val MAX_IDLE_ALPHA_PERCENT = 100
+        const val ALPHA_SEEK_MAX = MAX_IDLE_ALPHA_PERCENT - MIN_IDLE_ALPHA_PERCENT
+
+        fun sizeProgressToDp(progress: Int): Int =
+            (MIN_BUTTON_SIZE_DP + progress).coerceIn(MIN_BUTTON_SIZE_DP, MAX_BUTTON_SIZE_DP)
+
+        fun dpToSizeProgress(sizeDp: Int): Int =
+            (sizeDp.coerceIn(MIN_BUTTON_SIZE_DP, MAX_BUTTON_SIZE_DP) - MIN_BUTTON_SIZE_DP)
+
+        fun alphaProgressToFloat(progress: Int): Float {
+            val percent = (MIN_IDLE_ALPHA_PERCENT + progress)
+                .coerceIn(MIN_IDLE_ALPHA_PERCENT, MAX_IDLE_ALPHA_PERCENT)
+            return percent / 100f
+        }
+
+        fun floatToAlphaProgress(alpha: Float): Int {
+            val percent = (alpha.coerceIn(MIN_BUTTON_IDLE_ALPHA, MAX_BUTTON_IDLE_ALPHA) * 100f)
+                .roundToInt()
+                .coerceIn(MIN_IDLE_ALPHA_PERCENT, MAX_IDLE_ALPHA_PERCENT)
+            return percent - MIN_IDLE_ALPHA_PERCENT
+        }
     }
 }

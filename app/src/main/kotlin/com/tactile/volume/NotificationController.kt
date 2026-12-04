@@ -44,7 +44,7 @@ object NotificationController {
         val contentIntent = PendingIntent.getActivity(
             context,
             REQ_CONTENT,
-            Intent(context, MainActivity::class.java).apply {
+            Intent(context, SettingsActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
             },
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE

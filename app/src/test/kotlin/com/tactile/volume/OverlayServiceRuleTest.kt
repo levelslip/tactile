@@ -49,4 +49,40 @@ class OverlayServiceRuleTest {
             )
         )
     }
+
+    @Test
+    fun `boot receiver skips service start when auto-start is disabled`() {
+        assertFalse(
+            OverlayService.shouldAutoStartOnBoot(
+                autoStartEnabled = false,
+                notificationEnabled = true,
+                overlayEnabled = true,
+                hasOverlayPermission = true
+            )
+        )
+    }
+
+    @Test
+    fun `boot receiver skips service start when only Quick Settings tile is used`() {
+        assertFalse(
+            OverlayService.shouldAutoStartOnBoot(
+                autoStartEnabled = true,
+                notificationEnabled = false,
+                overlayEnabled = false,
+                hasOverlayPermission = true
+            )
+        )
+    }
+
+    @Test
+    fun `boot receiver starts service when auto-start and active entry point are enabled`() {
+        assertTrue(
+            OverlayService.shouldAutoStartOnBoot(
+                autoStartEnabled = true,
+                notificationEnabled = false,
+                overlayEnabled = true,
+                hasOverlayPermission = true
+            )
+        )
+    }
 }

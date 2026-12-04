@@ -300,6 +300,7 @@ class OverlayService : Service() {
             bind(
                 volumeController = volumeController,
                 showCloseButton = false,
+                showLabels = false,
                 onClose = { hideMiniPanel() }
             )
         }
@@ -464,6 +465,17 @@ class OverlayService : Service() {
             overlayEnabled: Boolean,
             hasOverlayPermission: Boolean
         ): Boolean = notificationEnabled || (overlayEnabled && hasOverlayPermission)
+
+        fun shouldAutoStartOnBoot(
+            autoStartEnabled: Boolean,
+            notificationEnabled: Boolean,
+            overlayEnabled: Boolean,
+            hasOverlayPermission: Boolean
+        ): Boolean = autoStartEnabled && shouldRun(
+            notificationEnabled = notificationEnabled,
+            overlayEnabled = overlayEnabled,
+            hasOverlayPermission = hasOverlayPermission
+        )
 
         fun actionIntent(context: Context, action: String): Intent =
             Intent(context, OverlayService::class.java).apply {

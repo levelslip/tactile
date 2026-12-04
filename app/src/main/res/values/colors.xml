@@ -8,9 +8,9 @@
     <color name="tactile_text_secondary">#9AA4B2</color>
     <color name="tactile_accent">#4DA3FF</color>
     <color name="tactile_accent_soft">#1E3A5F</color>
-    <color name="tactile_danger">#EF5350</color>
-    <color name="tactile_danger_soft">#3B1F24</color>
-    <color name="tactile_warning_bg">#332815</color>
-    <color name="tactile_warning_text">#FFD166</color>
+    <color name="tactile_ok_bg">#163626</color>
+    <color name="tactile_ok_text">#5CE09A</color>
+    <color name="tactile_warn_bg">#362A14</color>
+    <color name="tactile_warn_text">#FFD166</color>
     <color name="tactile_track_bg">#333B48</color>
 </resources>

@@ -89,7 +89,7 @@ This document records installed tool versions and steps to reproduce the develop
 ```bash
 /Applications/MuMuPlayer.app/Contents/MacOS/MuMuEmulator.app/Contents/MacOS/tools/adb connect 127.0.0.1:16448
 adb -s 127.0.0.1:16448 install -r app/build/outputs/apk/debug/app-debug.apk
-adb -s 127.0.0.1:16448 shell am start -W -n com.tactile.volume/.MainActivity
+adb -s 127.0.0.1:16448 shell am start -W -n com.tactile.volume/.SettingsActivity
 ```
 Observed `getprop` values on MuMuPlayer:
 - `ro.product.model`: `SM-S9180` *(physical target is `CPH2239`)*

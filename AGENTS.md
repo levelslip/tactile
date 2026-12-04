@@ -31,7 +31,7 @@ Project toolchain (`java@temurin-17.0.21.1+2`, `gradle@9.1.0`, `android-cli`, `u
 - **Unit Tests:** `./gradlew testDebugUnitTest` (or `mise run test`)
 - **Build Release APK (R8 enabled):** `./gradlew assembleRelease` (or `mise run build-release`)
 - **Install to device/emulator:** `adb -s <serial> install -r app/build/outputs/apk/debug/app-debug.apk`
-- **Launch app:** `adb -s <serial> shell am start -n com.tactile.volume/.MainActivity`
+- **Launch app:** `adb -s <serial> shell am start -n com.tactile.volume/.SettingsActivity`
 
 ## Performance Targets (Release Build on Physical Device)
 | Metric | Target |

@@ -37,7 +37,7 @@ adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 
 ## 3. Launch App
 ```bash
-adb -s <serial> shell am start -n com.tactile.volume/.MainActivity
+adb -s <serial> shell am start -n com.tactile.volume/.SettingsActivity
 ```
 
 ## 4. Capture Filtered Logcat

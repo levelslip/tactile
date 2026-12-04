@@ -1,25 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Tactile Volume</string>
+    <string name="settings_subtitle">Trigger Media volume and Android\'s native volume slider from anywhere.</string>
     <string name="panel_title">Media Volume</string>
-    <string name="panel_subtitle">Tap Up or Down to adjust Media volume and bring up Android\'s system volume slider.</string>
     <string name="action_volume_up">Up</string>
     <string name="action_volume_down">Down</string>
     <string name="action_close">Close</string>
     <string name="tile_label">Media Volume</string>
+
+    <string name="section_entry_points">Entry Points</string>
+    <string name="setting_floating_button_title">Floating Button</string>
+    <string name="setting_floating_button_desc">Draggable button that opens + / - controls over any app</string>
+    <string name="setting_persistent_notif_title">Persistent Notification</string>
+    <string name="setting_persistent_notif_desc">Low-priority Down / Up controls in the status bar</string>
+    <string name="setting_auto_start_title">Start After Reboot</string>
+    <string name="setting_auto_start_desc">Restore active overlay or notification automatically on boot</string>
+
+    <string name="section_floating_appearance">Floating Button Appearance</string>
+    <string name="label_button_size">Button Size</string>
+    <string name="label_button_transparency">Idle Opacity</string>
+    <string name="format_dp">%1$d dp</string>
+    <string name="format_percent">%1$d%%</string>
+
+    <string name="section_permissions">Permissions &amp; Battery</string>
+    <string name="perm_overlay_title">Display Over Other Apps</string>
+    <string name="perm_overlay_hint">Android 11 opens the full app list. Find Tactile Volume and enable \"Display over other apps\".</string>
+    <string name="perm_battery_title">Battery Optimization</string>
+    <string name="perm_battery_hint">Set to \"Don\'t optimize\" so the OS is less likely to stop the service.</string>
+    <string name="status_granted">Granted</string>
+    <string name="status_required">Required</string>
+    <string name="status_unrestricted">Unrestricted</string>
+    <string name="status_optimized">Optimized</string>
+    <string name="btn_open_settings">Open</string>
+
     <string name="tile_guide_title">Quick Settings Tile (Android 11)</string>
-    <string name="tile_guide_body">On Android 11, tiles cannot be added automatically. Swipe down the notification shade twice, tap the Edit (pencil) icon, and drag \"Media Volume\" into your active tiles.</string>
+    <string name="tile_guide_body">Android 11 cannot add tiles automatically. Pull down Quick Settings twice, tap the Edit (pencil) icon, and drag \"Media Volume\" into your active tiles. Tile-only mode runs zero background services.</string>
+
+    <string name="coloros_guide_title">ColorOS 11.1 Checklist (OPPO A54)</string>
+    <string name="coloros_guide_body">ColorOS aggressively stops background services. Verify these settings on your phone:\n1. Allow Auto-launch (App Info -&gt; Battery usage / App management)\n2. Allow background activity (Battery usage)\n3. Battery optimization -&gt; Don\'t optimize\n4. Allow Display over other apps\n5. Lock Tactile Volume in Recent Apps\n\nNote: These settings reduce kills, though ColorOS may still stop services on aggressive memory cleanup.</string>
+    <string name="btn_auto_launch_settings">Auto-launch</string>
+    <string name="btn_app_info">App Info</string>
+
     <string name="notif_channel_name">Volume Controls</string>
     <string name="notif_channel_description">Low-priority persistent notification with quick Volume Up and Down controls</string>
     <string name="notif_title">Media Volume</string>
     <string name="notif_text">Tap Down or Up to adjust volume</string>
     <string name="notif_action_down">Down</string>
     <string name="notif_action_up">Up</string>
-    <string name="setting_floating_button_title">Floating Button</string>
-    <string name="setting_floating_button_desc">Show a draggable floating button that opens Up / Down controls anywhere</string>
-    <string name="setting_persistent_notif_title">Persistent Notification</string>
-    <string name="setting_persistent_notif_desc">Keep low-priority Down / Up controls in the status bar</string>
     <string name="floating_button_desc">Tactile Volume floating button</string>
     <string name="overlay_permission_hint">Android 11 opens the full app list. Find Tactile Volume and enable \"Display over other apps\".</string>
-    <string name="overlay_settings_unavailable">Unable to open Display over other apps settings.</string>
+    <string name="coloros_fallback_app_info">Opened App Info — check Auto-launch and Battery usage there.</string>
+    <string name="settings_unavailable">Unable to open system settings screen.</string>
 </resources>
