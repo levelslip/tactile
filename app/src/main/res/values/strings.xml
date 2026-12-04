@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Tactile Volume</string>
+    <string name="panel_title">Volume Media</string>
+    <string name="panel_subtitle_stage1">Ketuk Naik atau Turun untuk mengubah volume Media dan memunculkan slider bawaan Android.</string>
+    <string name="action_volume_up">Naik</string>
+    <string name="action_volume_down">Turun</string>
+    <string name="action_close">Tutup</string>
+    <string name="tile_label">Volume Media</string>
+    <string name="tile_guide_title">Quick Settings Tile (Android 11)</string>
+    <string name="tile_guide_body">Di Android 11, tile tidak bisa ditambahkan otomatis. Tarik panel notifikasi dua kali, ketuk ikon Edit (pensil), lalu seret tile \"Volume Media\" ke daftar tile aktif.</string>
 </resources>
