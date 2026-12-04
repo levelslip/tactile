@@ -1,0 +1,10 @@
+build/
+**/build/
+.gradle/
+.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
+local.properties
+graphify-out/
