@@ -36,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          BRANCH=$(gh pr list --base master --state open \
+          BRANCH=$(gh pr list -R "${{ github.repository }}" --base master --state open \
             --json headRefName \
             --jq '[.[] | select(.headRefName | startswith("release-please--"))][0].headRefName // ""')
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
