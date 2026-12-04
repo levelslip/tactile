@@ -1,33 +1,33 @@
-# Setup Lingkungan Pengembangan — Tactile Volume
+# Development Environment Setup — Tactile Volume
 
-Dokumen ini mencatat versi tool yang terpasang dan langkah untuk mengulang setup lingkungan pengembangan di macOS (Apple Silicon / `arm64`).
+This document records installed tool versions and steps to reproduce the development environment on macOS (Apple Silicon / `arm64`).
 
-## 1. Versi Lingkungan & Toolchain (Tercatat saat setup)
+## 1. Environment & Toolchain Versions
 
-| Komponen | Versi / Status | Lokasi / Catatan |
+| Component | Version / Status | Location / Notes |
 |---|---|---|
-| OS | macOS `27.2.1` (Build `26B131`, `arm64`) | Host pengembangan |
-| Toolchain Manager | `mise` `2026.12.3` | Mengelola JDK, Gradle, `android-cli`, `uv`, `ANDROID_HOME`, dan `PATH` (`~/.config/mise/config.toml` & `mise.toml`) |
-| JDK (proyek & compile) | OpenJDK Temurin `17.0.21.1+2` | `mise.toml` (`~/.local/share/mise/installs/java/temurin-17.0.21.1+2`) + `/Library/Java/JavaVirtualMachines/temurin-17.0.21.1+2.jdk` |
+| OS | macOS `27.2.1` (Build `26B131`, `arm64`) | Development host |
+| Toolchain Manager | `mise` `2026.12.3` | Manages JDK, Gradle, `android-cli`, `uv`, `ANDROID_HOME`, and `PATH` (`~/.config/mise/config.toml` & `mise.toml`) |
+| JDK (project & compile) | OpenJDK Temurin `17.0.21.1+2` | `mise.toml` (`~/.local/share/mise/installs/java/temurin-17.0.21.1+2`) + `/Library/Java/JavaVirtualMachines/temurin-17.0.21.1+2.jdk` |
 | JDK (global default) | OpenJDK Temurin `27.0.1.1+4` | `~/.config/mise/config.toml` (`java = "temurin"`) |
-| Android CLI | `1.1.16919734` | Dikelola via `mise` |
+| Android CLI | `1.1.16919734` | Managed via `mise` |
 | Android SDK | `~/Library/Android/sdk` | `ANDROID_HOME` & `ANDROID_SDK_ROOT` via `mise` `[env]` (+ `local.properties`) |
-| SDK Platform (target) | `platforms/android-30` (rev `3.0.0`) | Untuk `minSdk = 30` & `targetSdk = 30` |
-| SDK Platform (compile) | `platforms/android-37.0` (rev `2.0.0`) | Untuk `compileSdk = 37` |
-| SDK Build-Tools | `37.0.0` (dan `36.0.0`) | `~/Library/Android/sdk/build-tools/` |
-| SDK Platform-Tools (`adb`) | `37.0.3` (`adb 1.0.41` / `37.0.3-16887417`) | `~/Library/Android/sdk/platform-tools/adb` (diprioritaskan via `mise` `_.path`) |
-| Gradle / Wrapper | `9.1.0` | `./gradlew` (dan `gradle = "9.1.0"` di `mise.toml`) |
+| SDK Platform (target) | `platforms/android-30` (rev `3.0.0`) | For `minSdk = 30` & `targetSdk = 30` |
+| SDK Platform (compile) | `platforms/android-37.0` (rev `2.0.0`) | For `compileSdk = 37` |
+| SDK Build-Tools | `37.0.0` (and `36.0.0`) | `~/Library/Android/sdk/build-tools/` |
+| SDK Platform-Tools (`adb`) | `37.0.3` (`adb 1.0.41` / `37.0.3-16887417`) | `~/Library/Android/sdk/platform-tools/adb` (prioritized via `mise` `_.path`) |
+| Gradle / Wrapper | `9.1.0` | `./gradlew` (and `gradle = "9.1.0"` in `mise.toml`) |
 | Android Gradle Plugin | `9.0.1` | `gradle/libs.versions.toml` (built-in Kotlin) |
 | JUnit | `4.13.2` | `app/build.gradle.kts` (`testImplementation`) |
-| Git | `2.56.1` | Hook Graphify terpasang di `.git/hooks/` |
-| Python (Graphify venv) | Python `3.13` (system `/usr/bin/python3`: `3.9.6`) | Dikelola via `uv` (`0.13.13` dari `mise`) |
+| Git | `2.56.1` | Graphify hooks installed in `.git/hooks/` |
+| Python (Graphify venv) | Python `3.13` (system `/usr/bin/python3`: `3.9.6`) | Managed via `uv` (`0.13.13` from `mise`) |
 | Graphify (`graphifyy`) | `0.9.123` | `~/.local/bin/graphify` (`uv tool`) |
 
-## 2. Mengulang Setup dari Awal
+## 2. Reproducing Setup from Scratch
 
-### A. Toolchain Android & Environment via `mise`
-1. Pastikan `mise` terpasang dan aktif di shell (`eval "$(~/.local/bin/mise activate zsh)"` di `~/.zshrc`).
-2. Simpan environment Android di `~/.config/mise/config.toml`:
+### A. Android Toolchain & Environment via `mise`
+1. Ensure `mise` is installed and activated in your shell (`eval "$(~/.local/bin/mise activate zsh)"` in `~/.zshrc`).
+2. Store Android environment variables in `~/.config/mise/config.toml`:
    ```toml
    [env]
    ANDROID_HOME = "{{env.HOME}}/Library/Android/sdk"
@@ -37,74 +37,74 @@ Dokumen ini mencatat versi tool yang terpasang dan langkah untuk mengulang setup
      "{{env.HOME}}/Library/Android/sdk/emulator"
    ]
    ```
-3. Pasang tool proyek dari `mise.toml` (JDK 17, Gradle 9.1.0, Android CLI, uv):
+3. Install project tools from `mise.toml` (JDK 17, Gradle 9.1.0, Android CLI, uv):
    ```bash
    mise trust
    mise install
    ```
-   Untuk integrasi JDK di macOS:
+   For macOS JDK integration:
    ```bash
    sudo mkdir -p /Library/Java/JavaVirtualMachines/temurin-17.0.21.1+2.jdk
    sudo ln -s ~/.local/share/mise/installs/java/temurin-17.0.21.1+2/Contents /Library/Java/JavaVirtualMachines/temurin-17.0.21.1+2.jdk/Contents
    ```
-4. Pasang komponen SDK yang dibutuhkan:
+4. Install required Android SDK packages:
    ```bash
    android sdk install platforms/android-30 platforms/android-37.0 build-tools/37.0.0 platform-tools
    ```
-5. Verifikasi build dan unit test dengan Gradle Wrapper (atau task `mise`):
+5. Verify build and unit tests using Gradle Wrapper (or `mise` tasks):
    ```bash
    mise run build-debug
    mise run test
    ```
 
 ### B. Graphify
-1. Pasang `graphifyy` (PyPI, dua huruf `y`) via `uv`:
+1. Install `graphifyy` (PyPI, double `y`) via `uv`:
    ```bash
    uv tool install graphifyy
    ```
-2. Pasang integrasi proyek dan Git hook di root repo:
+2. Install project integration and Git hooks in repo root:
    ```bash
    graphify install --project --platform antigravity
    graphify hook install
    ```
-3. Ekstrak graph kode awal (lokal, tanpa API key):
+3. Extract the initial code graph (local, no API key):
    ```bash
    graphify extract . --code-only
    graphify cluster-only . --no-label --no-viz
    ```
 
-### C. Cakupan File Graphify (Hasil Uji)
-- **Tercakup penuh (simbol AST):** `.kt` (`MainActivity.kt`, `SanityTest.kt`), serta skrip Python di `.agents/skills/r8-analyzer/scripts/`.
-- **Masuk daftar file, 0 simbol AST:** `.kts` (`build.gradle.kts`, `app/build.gradle.kts`, `settings.gradle.kts`).
-- **Tidak tercakup (dilewati AST extractor):** `AndroidManifest.xml` dan seluruh resource XML di `app/src/main/res/` (`activity_main.xml`, `strings.xml`, `themes.xml`, drawable/mipmap XML). File-file ini harus dibaca langsung saat relevan.
+### C. Graphify File Coverage
+- **Fully covered (AST symbols):** `.kt` files and Python scripts under `.agents/skills/r8-analyzer/scripts/`.
+- **Indexed as files, 0 AST symbols:** `.kts` files (`build.gradle.kts`, `app/build.gradle.kts`, `settings.gradle.kts`).
+- **Not covered (skipped by AST extractor):** `AndroidManifest.xml` and all XML resources under `app/src/main/res/`. Read these directly when relevant.
 
-### D. Skill Terpasang (`.agents/skills/`)
-- Resmi (`android skills add <id> --project=. --agent=antigravity`): `android-cli`, `r8-analyzer`.
+### D. Installed Skills (`.agents/skills/`)
+- Official (`android skills add <id> --project=. --agent=antigravity`): `android-cli`, `r8-analyzer`.
 - Graphify (`graphify install --project --platform antigravity`): `graphify`.
-- Kustom proyek: `graphify-first`, `android-build-deploy`, `perf-check`, `coloros-check`.
+- Project custom skills: `graphify-first`, `android-build-deploy`, `perf-check`, `coloros-check`.
 
-## 3. Verifikasi Perangkat / Emulator
+## 3. Device / Emulator Verification
 
-### Emulator MuMuPlayer (pengembangan)
+### MuMuPlayer Emulator (Development)
 ```bash
 /Applications/MuMuPlayer.app/Contents/MacOS/MuMuEmulator.app/Contents/MacOS/tools/adb connect 127.0.0.1:16448
 adb -s 127.0.0.1:16448 install -r app/build/outputs/apk/debug/app-debug.apk
 adb -s 127.0.0.1:16448 shell am start -W -n com.tactile.volume/.MainActivity
 ```
-Hasil `getprop` pada MuMuPlayer saat setup:
-- `ro.product.model`: `SM-S9180` (berbeda dari perangkat target fisik `CPH2239`)
-- `ro.build.version.release`: `12` (target fisik: `11`)
-- `ro.build.version.opporom`: *(kosong — bukan ColorOS)*
-- `wm size`: `1440x2560` (target fisik: `720x1600`)
+Observed `getprop` values on MuMuPlayer:
+- `ro.product.model`: `SM-S9180` *(physical target is `CPH2239`)*
+- `ro.build.version.release`: `12` *(physical target is `11`)*
+- `ro.build.version.opporom`: *(empty — not ColorOS)*
+- `wm size`: `1440x2560` *(physical target is `720x1600`)*
 - `wm density`: `480`
 
-### Perangkat Asli OPPO A54 (CPH2239)
-Aktifkan **Opsi Pengembang** & **USB Debugging**, hubungkan kabel USB, lalu jalankan:
+### Physical OPPO A54 (CPH2239)
+Enable **Developer Options** & **USB Debugging**, connect USB cable, and run:
 ```bash
 adb devices
-adb -s <serial> shell getprop ro.product.model          # harapan: CPH2239
-adb -s <serial> shell getprop ro.build.version.release  # harapan: 11
+adb -s <serial> shell getprop ro.product.model          # expected: CPH2239
+adb -s <serial> shell getprop ro.build.version.release  # expected: 11
 adb -s <serial> shell getprop ro.build.version.opporom
-adb -s <serial> shell wm size                           # harapan: 720x1600
+adb -s <serial> shell wm size                           # expected: 720x1600
 adb -s <serial> shell wm density
 ```

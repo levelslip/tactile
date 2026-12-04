@@ -9,8 +9,8 @@ import android.widget.LinearLayout
 import android.widget.Toast
 
 /**
- * Mini-panel ringkas berisi tombol Volume Naik dan Volume Turun untuk memicu
- * kontrol volume Media sekaligus memunculkan slider bawaan Android.
+ * Compact mini-panel with Volume Up and Volume Down buttons that trigger Media volume
+ * changes and surface Android's built-in system slider.
  */
 class VolumePanelView @JvmOverloads constructor(
     context: Context,

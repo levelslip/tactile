@@ -1,39 +1,39 @@
 ---
 name: perf-check
-description: Mengukur metrik performa build release di perangkat: ukuran APK, cold start (am start -W), memori PSS (dumpsys meminfo), dan CPU idle, lalu mencatat ke docs/PERFORMA.md.
+description: Measure release build performance metrics on device: APK size, cold start (am start -W), PSS memory (dumpsys meminfo), and idle CPU, then record in docs/PERFORMA.md.
 ---
 
 # Performance Check
 
-Semua pengukuran performa dilakukan pada **build release** di perangkat target (bukan hanya debug/emulator).
+All performance measurements must be taken on a **release build** on the target device (not only debug/emulator).
 
-## 1. Ukuran APK release (< 1 MB)
+## 1. Release APK Size (< 1 MB)
 ```bash
 ls -lh app/build/outputs/apk/release/*.apk
 stat -f "%z bytes" app/build/outputs/apk/release/*.apk
 ```
-Opsional analisis isi APK: `android analyze app/build/outputs/apk/release/app-release.apk`
+Optional APK breakdown: `android analyze app/build/outputs/apk/release/app-release.apk`
 
-## 2. Cold start layar pengaturan (< 500 ms)
-Pastikan proses mati sebelum mengukur:
+## 2. Settings Screen Cold Start (< 500 ms)
+Ensure the process is stopped before measuring:
 ```bash
 adb -s <serial> shell am force-stop com.tactile.volume
 adb -s <serial> shell am start -W -n com.tactile.volume/.MainActivity
 ```
-Catat nilai `TotalTime` (ms) dari minimal 3 kali percobaan (ambil median dan rentang).
+Record `TotalTime` (ms) across at least 3 runs (report median and range).
 
-## 3. Memori PSS saat tombol melayang idle (< 30 MB)
-Tutup Activity, biarkan overlay/service idle beberapa detik, lalu ukur:
+## 3. Idle Floating Button PSS Memory (< 30 MB)
+Close the Activity, leave the floating overlay/service idle for a few seconds, then measure:
 ```bash
 adb -s <serial> shell dumpsys meminfo com.tactile.volume
 ```
-Catat `TOTAL PSS` (dalam KB, konversi ke MB) serta rincian Dalvik/Native/Graphics.
+Record `TOTAL PSS` (in KB, converted to MB) plus Dalvik/Native/Graphics breakdown.
 
-## 4. CPU saat idle (~ 0%)
+## 4. Idle CPU (~ 0%)
 ```bash
 adb -s <serial> shell top -b -n 3 -d 2 -p "$(adb -s <serial> shell pidof -s com.tactile.volume)"
 ```
-Pastikan tidak ada polling, timer berulang, atau wake lock aktif (`adb -s <serial> shell dumpsys power | grep -i tactile`).
+Confirm zero polling, recurring timers, or active wake locks (`adb -s <serial> shell dumpsys power | grep -i tactile`).
 
-## 5. Pelaporan
-Simpan hasil pengukuran apa adanya (perangkat, versi Android, tanggal, angka mentah, dan kesimpulan lulus/tidak) ke `docs/PERFORMA.md`. Jangan mengubah target diam-diam bila ada metrik yang meleset.
+## 5. Reporting
+Record raw measurements (device, Android version, date, raw numbers, pass/fail status) in `docs/PERFORMA.md`. Never silently alter targets if a metric misses.

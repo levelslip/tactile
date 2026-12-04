@@ -1,55 +1,55 @@
 ---
 name: android-build-deploy
-description: Build APK debug atau release, pasang ke perangkat target/emulator via adb (atau android CLI), jalankan aplikasi, dan ambil logcat terfilter untuk com.tactile.volume.
+description: Build debug or release APK, install onto target device/emulator via adb (or android CLI), launch the app, and capture filtered logcat for com.tactile.volume.
 ---
 
 # Android Build & Deploy
 
-Package aplikasi: `com.tactile.volume`
+Application package: `com.tactile.volume`
 
 ## 1. Build
 - Debug APK:
   ```bash
   ./gradlew assembleDebug
   ```
-- Unit test:
+- Unit tests:
   ```bash
   ./gradlew testDebugUnitTest
   ```
-- Release APK (R8 aktif):
+- Release APK (R8 enabled):
   ```bash
   ./gradlew assembleRelease
   ```
 
-## 2. Pasang ke perangkat
-Cek serial perangkat aktif:
+## 2. Install to Device
+Check active device serials:
 ```bash
 adb devices
 ```
-Jika lebih dari satu perangkat terhubung, selalu pakai `-s <serial>` (mis. `-s 127.0.0.1:16448` untuk MuMuPlayer atau serial OPPO A54):
+If multiple devices are connected, always pass `-s <serial>` (e.g. `-s 127.0.0.1:16448` for MuMuPlayer or the OPPO A54 serial):
 ```bash
 adb -s <serial> install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-Untuk release (sudah bertanda tangan):
+For signed release builds:
 ```bash
 adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-## 3. Jalankan aplikasi
+## 3. Launch App
 ```bash
 adb -s <serial> shell am start -n com.tactile.volume/.MainActivity
 ```
 
-## 4. Ambil logcat terfilter per package
+## 4. Capture Filtered Logcat
 ```bash
 PID=$(adb -s <serial> shell pidof -s com.tactile.volume)
 adb -s <serial> logcat --pid="$PID" -v time
 ```
-Atau bila proses belum/baru saja crash (capture tag & crash):
+Or if the process crashed before PID lookup:
 ```bash
-adb -s <serial> logcat -d -v time *:E AndroidRuntime:E | grep -E "com.tactile.volume|AndroidRuntime"
+adb -s <serial> logcat -d -v time '*:E' AndroidRuntime:E | grep -E "com.tactile.volume|AndroidRuntime"
 ```
-Bersihkan buffer sebelum reproduksi bug:
+Clear buffer before reproducing a bug:
 ```bash
 adb -s <serial> logcat -c
 ```

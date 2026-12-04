@@ -4,7 +4,7 @@ import android.content.Context
 import android.media.AudioManager
 
 /**
- * Hasil eksekusi pemicu volume agar kegagalan izin sistem tidak pernah menyebabkan crash.
+ * Result of a volume trigger attempt so system permission errors never crash the app.
  */
 sealed class VolumeTriggerResult {
     data object Success : VolumeTriggerResult()
@@ -13,7 +13,7 @@ sealed class VolumeTriggerResult {
 }
 
 /**
- * Informasi rentang volume media aktual dari sistem (tidak di-hardcode).
+ * Actual system media volume range (never hardcoded).
  */
 data class MediaVolumeInfo(
     val current: Int,
@@ -22,8 +22,7 @@ data class MediaVolumeInfo(
 )
 
 /**
- * Abstraksi internal AudioManager agar logika VolumeController dapat diuji di JVM
- * tanpa library mock pihak ketiga.
+ * Internal AudioManager abstraction allowing pure JVM unit tests without mocking libraries.
  */
 interface AudioBackend {
     fun adjustStreamVolume(streamType: Int, direction: Int, flags: Int)
@@ -33,7 +32,7 @@ interface AudioBackend {
 }
 
 /**
- * Satu-satunya kelas di seluruh aplikasi yang menyentuh AudioManager secara langsung.
+ * The only class in the entire app that touches AudioManager directly.
  */
 class AndroidAudioBackend(context: Context) : AudioBackend {
     private val audioManager =
@@ -54,7 +53,7 @@ class AndroidAudioBackend(context: Context) : AudioBackend {
 }
 
 /**
- * Pemicu volume Media (STREAM_MUSIC) yang memanfaatkan slider bawaan Android (FLAG_SHOW_UI).
+ * Triggers Media (STREAM_MUSIC) volume changes using Android's native system slider (FLAG_SHOW_UI).
  */
 class VolumeController(
     private val backend: AudioBackend
@@ -68,7 +67,7 @@ class VolumeController(
         adjustMedia(AudioManager.ADJUST_LOWER, showSystemUi)
 
     /**
-     * Memunculkan slider volume media bawaan Android tanpa mengubah level volume.
+     * Shows Android's native media volume slider without changing the current volume level.
      */
     fun showSystemSlider(): VolumeTriggerResult =
         adjustMedia(AudioManager.ADJUST_SAME, showSystemUi = true)
@@ -86,9 +85,9 @@ class VolumeController(
             backend.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction, flags)
             VolumeTriggerResult.Success
         } catch (e: SecurityException) {
-            VolumeTriggerResult.SecurityBlocked(e.message ?: "Perubahan volume ditolak sistem")
+            VolumeTriggerResult.SecurityBlocked(e.message ?: "Volume change blocked by system")
         } catch (e: RuntimeException) {
-            VolumeTriggerResult.Error(e.message ?: "Gagal memicu volume")
+            VolumeTriggerResult.Error(e.message ?: "Failed to adjust volume")
         }
     }
 }

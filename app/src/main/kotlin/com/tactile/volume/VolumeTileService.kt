@@ -7,8 +7,8 @@ import android.view.ViewGroup
 import kotlin.math.roundToInt
 
 /**
- * Pintu masuk Quick Settings Tile.
- * Tidak menjalankan foreground service; hanya menampilkan dialog mini-panel saat diketuk.
+ * Quick Settings Tile entry point.
+ * Does not start a foreground service; opens a lightweight mini-panel dialog on click.
  */
 class VolumeTileService : TileService() {
 
@@ -35,8 +35,8 @@ class VolumeTileService : TileService() {
     }
 
     override fun onStopListening() {
-        // Jangan menutup dialog di sini: SystemUI memanggil onStopListening saat
-        // Quick Settings ditutup atau bergeser untuk menampilkan showDialog(dialog).
+        // Do not dismiss here: SystemUI invokes onStopListening when Quick Settings
+        // collapses or yields focus to showDialog(dialog).
         super.onStopListening()
     }
 
@@ -84,7 +84,7 @@ class VolumeTileService : TileService() {
         try {
             showDialog(dialog)
         } catch (_: RuntimeException) {
-            // Pengaman bila TileService sudah detached sebelum showDialog dieksekusi
+            // Guard against TileService detaching before showDialog executes
             dismissActiveDialog()
         }
     }

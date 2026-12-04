@@ -1,31 +1,31 @@
 ---
 name: graphify-first
-description: WAJIB digunakan sebelum dan sesudah setiap perubahan fitur, refactor, atau debugging kode di proyek ini. Memastikan navigasi kode berbasis Graphify sebelum membuka atau mengubah file.
+description: MANDATORY before and after every feature change, refactor, or debugging session in this project. Enforces Graphify-based code navigation prior to reading or editing files.
 ---
 
-# Graphify-First Workflow (Wajib)
+# Graphify-First Workflow (Mandatory)
 
-Ikuti langkah ini secara berurutan untuk setiap perubahan fitur, refactor, atau debugging:
+Follow these steps in order for every feature change, refactor, or debugging task:
 
-1. **Mutakhirkan graph:**
+1. **Update the graph:**
    ```bash
    graphify update .
    ```
-2. **Query konteks terlebih dahulu:**
-   - Jalankan `graphify query "<pertanyaan>"`
-   - Perdalam simbol terkait dengan `graphify explain "<Simbol>"` dan `graphify path "<Asal>" "<Tujuan>"`
-3. **Laporkan analisis singkat sebelum mengedit:**
-   - Simbol terdampak
-   - Pemanggil (callers) / dependensi terkait
-   - File yang akan diubah
-4. **Buka hanya file yang relevan:**
-   - Buka file sumber (`.kt`) yang ditunjuk graph.
-   - Buka `AndroidManifest.xml`, resource XML, atau `.kts` secara langsung bila tidak tercakup penuh oleh AST graph.
-5. **Ubah seminimal mungkin:** terapkan perubahan terkecil yang menyelesaikan tugas.
-6. **Verifikasi dan sinkronkan ulang:**
-   - Jalankan `graphify update .`
-   - Build dan jalankan test (`./gradlew assembleDebug testDebugUnitTest`)
-   - Cek ulang dampak simbol di graph.
+2. **Query context first:**
+   - Run `graphify query "<question>"`
+   - Inspect related symbols with `graphify explain "<Symbol>"` and `graphify path "<From>" "<To>"`
+3. **Summarize findings before editing:**
+   - Affected symbols
+   - Callers / related dependencies
+   - Files to modify
+4. **Open only relevant files:**
+   - Open source (`.kt`) files identified by the graph.
+   - Open `AndroidManifest.xml`, XML resources, or `.kts` files directly when not covered by the AST graph.
+5. **Make minimal edits:** apply the smallest change that solves the task.
+6. **Verify and re-sync:**
+   - Run `graphify update .`
+   - Build and run unit tests (`./gradlew assembleDebug testDebugUnitTest`)
+   - Re-check symbol impact in the graph.
 
-## Aturan cadangan
-Jika `graphify` gagal, hasilnya ambigu, atau simbol belum masuk graph: nyatakan secara terbuka penyebabnya dan perbaiki/update graph terlebih dahulu (`graphify extract . --code-only --force` bila perlu). Pencarian teks langsung (`rg`/`grep`) hanya dipakai sebagai cadangan dengan alasan yang disebutkan secara eksplisit.
+## Fallback Rule
+If `graphify` fails, returns ambiguous output, or misses symbols: state that explicitly and repair/update the graph first (`graphify extract . --code-only --force` if needed). Direct text search (`rg`/`grep`) is only a fallback with an explicit reason stated.
