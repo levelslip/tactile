@@ -1,120 +1,76 @@
-# Tactile Volume
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Tactile Volume Icon" width="96" />
+</p>
 
-Lightweight native Android utility (`com.tactile.volume`) to trigger Media volume (`STREAM_MUSIC`) Up / Down steps and open Android's native system volume slider from anywhere without pressing physical hardware buttons.
+<h1 align="center">Tactile Volume</h1>
 
-Designed specifically for **OPPO A54 (`CPH2239`) / Android 11 (ColorOS 11.1)** with **zero third-party runtime dependencies**, **zero AndroidX/Compose bloat**, **zero internet permission**, **zero polling or wake locks**, an embedded **ART Baseline Profile** (`assets/dexopt/baseline.prof`), and a **~103 KB** signed release APK.
+<p align="center">
+  A lightweight, privacy-first Android utility to control Media volume without pressing physical hardware buttons.
+</p>
 
-- **Repository:** <https://github.com/levelslip/tactile>
-- **License:** [MIT License](LICENSE) (`Copyright (c) 2026 levelslip`)
+<p align="center">
+  <a href="https://github.com/levelslip/tactile/releases"><img src="https://img.shields.io/github/v/release/levelslip/tactile?label=Release" alt="Latest Release" /></a>
+  <img src="https://img.shields.io/badge/Android-11%2B%20(API%2030%2B)-3DDC84" alt="Android 11+" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="MIT License" /></a>
+</p>
 
-## Entry Points
+---
 
-All three entry points use a shared `VolumeController` to adjust `AudioManager.STREAM_MUSIC` (`adjustStreamVolume(..., FLAG_SHOW_UI)`) so Android's built-in volume slider stays native and synchronized:
+**Tactile Volume** lets you trigger Media (`STREAM_MUSIC`) volume up/down steps from anywhere on your screen while surfacing Android's native system volume slider. Designed to feel effortless on everyday hardware (built and tested on OPPO A54 / ColorOS 11.1), the app stays under 150 KB with zero ads, zero tracking, and zero background polling.
 
-1. **Floating Button (`FloatingButtonView` + `OverlayService`):**
-   - Circular, draggable `TYPE_APPLICATION_OVERLAY` edge button that snaps to the left or right screen edge, remembers its vertical position across restarts and rotations, and fades once to a configurable idle opacity after inactivity (event-driven one-shot delayed callback, zero polling).
-   - Tapping the floating button hides the circular button and replaces it at the snapped edge with compact **+** / **-** controls; tapping **+** or **-** triggers `STREAM_MUSIC` Up / Down with Android's native volume UI; tapping outside dismisses the controls and restores the circular button.
-2. **Persistent Notification (`NotificationController` + `OverlayService`):**
-   - `IMPORTANCE_LOW` silent status-bar notification (`tactile_volume_controls`) with **Down** and **Up** action buttons (`PendingIntent.getForegroundService`) plus tap-to-open Settings.
-3. **Quick Settings Tile (`VolumeTileService`):**
-   - Opens a centered Up / Down dialog directly from Quick Settings without keeping any foreground service running (`0` persistent background service overhead when both Floating Button and Persistent Notification are off).
-   - **Adding the tile on Android 11 / ColorOS 11.1:** Pull down the Quick Settings shade twice, tap the **Edit** (pencil) button, and drag **Media Volume** into your active tiles.
+## Screenshots
 
-## Settings & Material Theme
+<p align="center">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" alt="Settings and Floating Button" width="220" />
+  &nbsp;&nbsp;
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Floating + and - Popup" width="220" />
+  &nbsp;&nbsp;
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Native System Volume Slider" width="220" />
+</p>
 
-- Uses Android's built-in **Material Theme** (`android:Theme.Material.Light.NoActionBar` in Light mode, `android:Theme.Material.NoActionBar` in Dark mode) with native platform `SeekBar`, `Switch`, and Material buttons—keeping the APK tiny without pulling in AndroidX or Material Components libraries.
-- Stores all preferences in `SharedPreferences` (`AppPrefs`): entry-point toggles, Start After Reboot (`BootReceiver`), button size (`40–72 dp`), idle opacity (`25–100%`), edge side, and vertical fraction.
+## Features
 
-## Permissions
+Choose any combination of three entry points depending on how you prefer to adjust volume:
 
-Declared in [`app/src/main/AndroidManifest.xml`](app/src/main/AndroidManifest.xml):
+- **Floating Button** — A draggable edge button that snaps neatly to the left or right edge of your screen, remembers its position across rotations, and fades when idle. Tapping it reveals compact **+** / **-** controls in place; tapping outside closes them again. Customizable size (`40–72 dp`) and idle opacity (`25–100%`).
+- **Persistent Notification** — A silent, low-priority status bar notification with direct **Down** and **Up** buttons.
+- **Quick Settings Tile** — Pull down Quick Settings and tap **Media Volume** to open a clean Up/Down dialog. Tile-only mode runs **zero** background services when the Floating Button and Persistent Notification are turned off.
+  - *Adding the tile on Android 11:* Swipe down the notification shade twice, tap the **Edit** (pencil) button, and drag **Media Volume** into your active tiles.
+- **Native System Integration** — Follows your device Light or Dark theme automatically and keeps Android's built-in volume slider synchronized.
 
-- `android.permission.FOREGROUND_SERVICE`: Keeps `OverlayService` alive when Floating Button or Persistent Notification is enabled. Not started in Tile-only mode.
-- `android.permission.SYSTEM_ALERT_WINDOW`: Required only when Floating Button is enabled. On Android 11 / ColorOS 11.1, opening Display Over Other Apps opens the full app list—find **Tactile Volume** and allow it.
-- `android.permission.RECEIVE_BOOT_COMPLETED`: Allows `BootReceiver` to restore active entry points after reboot when **Start After Reboot** is enabled.
+## Download & Installation
 
-No `INTERNET`, phone, accessibility, root, analytics, ad SDK, or wake lock permissions are used.
+1. Download the latest signed APK from [**GitHub Releases**](https://github.com/levelslip/tactile/releases).
+2. Open the downloaded `.apk` file on your Android 11+ device and allow installation from your browser or file manager if prompted.
+3. Open **Tactile Volume**, turn on your preferred entry point, and grant **Display over other apps** if using the Floating Button.
 
-## ColorOS 11.1 Setup Checklist (OPPO A54)
+## Permissions & Privacy
 
-ColorOS aggressively terminates background services. To reduce background kills while using Floating Button or Persistent Notification on OPPO A54 (`CPH2239`):
+Tactile Volume requests only the minimum permissions required for its features:
+
+| Permission | Why it is needed |
+|---|---|
+| **Display over other apps** (`SYSTEM_ALERT_WINDOW`) | Only needed if you enable the Floating Button. On Android 11, opening this setting shows the app list—select **Tactile Volume** and allow it. |
+| **Foreground service** (`FOREGROUND_SERVICE`) | Keeps the Floating Button or Persistent Notification active reliably. Not started when using only the Quick Settings Tile. |
+| **Run at startup** (`RECEIVE_BOOT_COMPLETED`) | Optional; restores active entry points automatically after reboot when **Start After Reboot** is enabled. |
+
+- **No Internet permission** — Tactile Volume cannot send or receive data online.
+- **No AccessibilityService, root, ads, analytics, databases, or wake locks.**
+
+## ColorOS / OPPO Background Tips
+
+Aggressive battery managers (such as ColorOS 11 on OPPO devices) may stop background overlays during memory cleanup. If the Floating Button or Notification closes unexpectedly:
 
 1. Enable **Auto-launch** (*App Info -> Battery usage / App management*).
 2. Enable **Allow background activity** (*Battery usage*).
-3. Set **Battery optimization -> Don't optimize** (accessible via the **Permissions & Battery** card in Settings).
-4. Allow **Display over other apps** (*Permissions & Battery* card in Settings).
-5. **Lock Tactile Volume in Recent Apps** (open Recents and lock the app card).
+3. Set **Battery optimization -> Don't optimize** (via the *Permissions & Battery* section in the app).
+4. Enable **Display over other apps** (via *Permissions & Battery*).
+5. **Lock Tactile Volume in Recent Apps** from the app switcher.
 
-## Toolchain, Build & Signing
+---
 
-Toolchain and Android SDK env vars are pinned in [`mise.toml`](mise.toml) (`temurin-17.0.21.1+2`, `gradle@9.1.0`, `android-cli`, `uv`). For full setup details, see [`docs/SETUP.md`](docs/SETUP.md).
-
-### Unit Tests & Debug Build
-
-```sh
-mise run test
-mise run build-debug
-```
-
-### Release Signing & Local Build
-
-Release builds enable R8 full mode, resource shrinking, and ART Baseline Profile compilation (`app/src/main/baseline-prof.txt`), while excluding Play dependency metadata (`dependenciesInfo { includeInApk = false }`) for FOSS/F-Droid compatibility.
-
-Signing credentials are read from a gitignored `keystore.properties` file in the repository root pointing to a keystore stored outside the repository (when omitted—such as in CI or F-Droid source builds—`assembleRelease` produces an unsigned APK cleanly):
-
-```properties
-storeFile=/path/to/tactile-release.jks
-storePassword=<store-password>
-keyAlias=tactile
-keyPassword=<key-password>
-```
-
-> **Important:** Back up your `.jks` keystore and passwords securely outside this repository. Neither `*.jks` nor `keystore.properties` is tracked by Git.
-
-Build and install the signed release APK:
-
-```sh
-mise run build-release
-adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
-```
-
-## GitHub Releases & F-Droid Preparation
-
-- **Branch & Release Workflow:** Development takes place on `dev`, while `master` is protected as the production branch (direct pushes disabled; Pull Requests targeting `master` require **`CI Check`** to pass).
-  - **CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** Runs `testDebugUnitTest`, `assembleDebug`, and `assembleRelease` on every push to `dev` and every PR targeting `master`.
-  - **Automated Releases via Release Please ([`.github/workflows/release.yml`](.github/workflows/release.yml)):** Merging Conventional Commits (`feat:`, `fix:`, etc.) from `dev` into `master` automatically triggers `googleapis/release-please-action` to open/update a Release PR (`versionName`, `CHANGELOG.md`, `release-please-manifest`), increments `versionCode` + writes `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, and runs `CI Check`. Merging that Release PR creates the Git tag + GitHub Release and attaches the signed release APK (using Actions secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
-- **Fastlane / F-Droid Metadata:** Store listing metadata (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/1.txt`, `icon.png`, and `720x1600` phone screenshots) is maintained in [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/).
-- **F-Droid (`fdroiddata`) Recipe Reference (`metadata/com.tactile.volume.yml`):**
-
-```yaml
-Categories:
-  - System
-License: MIT
-AuthorName: levelslip
-SourceCode: https://github.com/levelslip/tactile
-IssueTracker: https://github.com/levelslip/tactile/issues
-
-RepoType: git
-Repo: https://github.com/levelslip/tactile.git
-
-Builds:
-  - versionName: 0.1.0 # x-release-please-version
-    versionCode: 1
-    commit: v0.1.0 # x-release-please-version
-    subdir: app
-    gradle:
-      - yes
-
-AutoUpdateMode: Version
-UpdateCheckMode: Tags
-CurrentVersion: 0.1.0 # x-release-please-version
-CurrentVersionCode: 1
-```
-
-## Performance
-
-See [`docs/performance.md`](docs/performance.md) for measured release metrics on physical hardware (`OPPO A54 / CPH2239`) and emulator reference numbers.
+For building from source, architecture notes, and benchmark reports, see [Development Guide](docs/DEVELOPMENT.md), [Toolchain Setup](docs/SETUP.md), and [Performance Report](docs/performance.md).
 
 ## License
 
-Licensed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.
+Released under the [MIT License](LICENSE).

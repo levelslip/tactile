@@ -60,8 +60,6 @@ jobs:
           if [ "$TAG_COUNT" -gt 0 ] && [ "$PR_CODE" -le "$BASE_CODE" ]; then
             TARGET_CODE=$((BASE_CODE + 1))
             sed -i "s/versionCode = ${PR_CODE}/versionCode = ${TARGET_CODE}/" app/build.gradle.kts
-            sed -i "s/versionCode: ${PR_CODE}/versionCode: ${TARGET_CODE}/g" README.md
-            sed -i "s/CurrentVersionCode: ${PR_CODE}/CurrentVersionCode: ${TARGET_CODE}/g" README.md
           else
             TARGET_CODE="$PR_CODE"
           fi
@@ -79,7 +77,7 @@ jobs:
           if ! git diff --quiet || [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add app/build.gradle.kts README.md "$NOTES_FILE"
+            git add app/build.gradle.kts "$NOTES_FILE"
             git commit -m "chore(release): sync Android versionCode and Fastlane changelog"
             git push origin "${{ steps.pr.outputs.branch }}"
           fi
