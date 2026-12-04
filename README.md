@@ -80,7 +80,9 @@ adb -s <serial> install -r app/build/outputs/apk/release/app-release.apk
 
 ## GitHub Releases & F-Droid Preparation
 
-- **GitHub Actions CI/Release ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** Runs `testDebugUnitTest`, `assembleDebug`, and `assembleRelease` on every push and PR. Pushing a `v*` tag (`v0.1.0`) creates a GitHub Release; configure optional repository secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD` to publish signed APKs automatically.
+- **Branch & Release Workflow:** Development takes place on `dev`, while `master` is protected as the production branch (direct pushes disabled; Pull Requests targeting `master` require **`CI Check`** to pass).
+  - **CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)):** Runs `testDebugUnitTest`, `assembleDebug`, and `assembleRelease` on every push to `dev` and every PR targeting `master`.
+  - **Automated Releases via Release Please ([`.github/workflows/release.yml`](.github/workflows/release.yml)):** Merging Conventional Commits (`feat:`, `fix:`, etc.) from `dev` into `master` automatically triggers `googleapis/release-please-action` to open/update a Release PR (`versionName`, `CHANGELOG.md`, `release-please-manifest`), increments `versionCode` + writes `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`, and runs `CI Check`. Merging that Release PR creates the Git tag + GitHub Release and attaches the signed release APK (using Actions secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
 - **Fastlane / F-Droid Metadata:** Store listing metadata (`title.txt`, `short_description.txt`, `full_description.txt`, `changelogs/1.txt`, `icon.png`, and `720x1600` phone screenshots) is maintained in [`fastlane/metadata/android/en-US/`](fastlane/metadata/android/en-US/).
 - **F-Droid (`fdroiddata`) Recipe Reference (`metadata/com.tactile.volume.yml`):**
 
@@ -96,16 +98,16 @@ RepoType: git
 Repo: https://github.com/levelslip/tactile.git
 
 Builds:
-  - versionName: 0.1.0
+  - versionName: 0.1.0 # x-release-please-version
     versionCode: 1
-    commit: v0.1.0
+    commit: v0.1.0 # x-release-please-version
     subdir: app
     gradle:
       - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0
+CurrentVersion: 0.1.0 # x-release-please-version
 CurrentVersionCode: 1
 ```
 
