@@ -7,7 +7,7 @@ Technical build, signing, CI/release, and F-Droid notes for contributors.
 - **Stack:** Native Android Kotlin + View/XML (no Jetpack Compose, no AndroidX, zero runtime third-party dependencies).
 - **SDK:** `minSdk = 30`, `targetSdk = 30`, `compileSdk = 37`.
 - **Storage:** `SharedPreferences` only (`AppPrefs`).
-- **Toolchain:** Managed via [`mise.toml`](../mise.toml) (`temurin-17.0.21.1+2`, `gradle@9.1.0`, `android-cli`, `uv`). See [`docs/SETUP.md`](SETUP.md) for environment setup.
+- **Toolchain:** Managed via [`mise.toml`](../mise.toml) (`temurin-17.0.21.1+2`, `gradle@9.9.3`, `android-cli`, `uv`). See [`docs/SETUP.md`](SETUP.md) for environment setup.
 
 ## Build & Test Commands
 

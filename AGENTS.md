@@ -15,18 +15,18 @@
 - Work in stages: build, install on device/emulator, report results, and wait for approval before starting the next stage.
 - Keep all code, comments, UI text, and documentation in **English**.
 
-## Mandatory Rule: Graphify-First
-This project uses **Graphify** (`graphify-out/`). See `.agents/rules/graphify.md` and `.agents/skills/graphify-first/SKILL.md`.
-1. Before opening or modifying any code (including when debugging), run `graphify update .`, then `graphify query`, `graphify explain`, and/or `graphify path`.
+## Mandatory Rule: XERJ-First
+This project uses **XERJ** (`http://localhost:9200`, prefix `tactile`, state in `~/.xerj/state/tactile`). See `.agents/rules/xerj.md` and `.agents/skills/xerj-first/SKILL.md`.
+1. Before opening or modifying any code (including when debugging), query `xerj def "<symbol>" --prefix tactile`, `xerj search "<query>" --prefix tactile`, and/or MCP tools (`xerj_def`, `xerj_search`, `xerj_references`).
 2. State the queries used and their findings (affected symbols, callers, related files) before editing.
-3. Files **not** covered by Graphify AST extraction:
-   - `AndroidManifest.xml` and all XML files under `app/src/main/res/` (skipped by AST extractor).
-   - `.kts` files (`build.gradle.kts`, `app/build.gradle.kts`, `settings.gradle.kts`) are indexed as files but produce 0 AST symbols.
-   - Read those files directly when relevant.
-4. After code changes, run `graphify update .` to keep the graph current.
+3. Read targeted line ranges around cited hits; inspect `AndroidManifest.xml`, XML resources under `app/src/main/res/`, and `.kts` files directly when needed.
+4. After code changes, refresh the index:
+   ```sh
+   xerj autoindex . --url http://127.0.0.1:9200 --prefix tactile --state-dir "$HOME/.xerj/state/tactile" --progress plain
+   ```
 
 ## Build & Test Commands
-Project toolchain (`java@temurin-17.0.21.1+2`, `gradle@9.1.0`, `android-cli`, `uv`) and `ANDROID_HOME`/`ANDROID_SDK_ROOT` are managed via `mise` (`mise.toml`).
+Project toolchain (`java@temurin-17.0.21.1+2`, `gradle@9.9.3`, `android-cli`, `uv`) and `ANDROID_HOME`/`ANDROID_SDK_ROOT` are managed via `mise` (`mise.toml`); Kotlin compilation targets `jvmToolchain(17)` (JDK 17).
 - **Build Debug APK:** `./gradlew assembleDebug` (or `mise run build-debug`)
 - **Unit Tests:** `./gradlew testDebugUnitTest` (or `mise run test`)
 - **Build Release APK (R8 enabled):** `./gradlew assembleRelease` (or `mise run build-release`)

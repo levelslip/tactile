@@ -19,7 +19,7 @@ local.properties
 *.jks
 *.keystore
 keystore.properties
-graphify-out/
+.xerj/
 tmp/
 
 .vscode

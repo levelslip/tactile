@@ -8,4 +8,5 @@ build/
 *.keystore
 local.properties
 keystore.properties
-graphify-out/
+.xerj/
+tmp/

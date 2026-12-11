@@ -16,12 +16,10 @@ This document records installed tool versions and steps to reproduce the develop
 | SDK Platform (compile) | `platforms/android-37.0` (rev `2.0.0`) | For `compileSdk = 37` |
 | SDK Build-Tools | `37.0.0` (and `36.0.0`) | `~/Library/Android/sdk/build-tools/` |
 | SDK Platform-Tools (`adb`) | `37.0.3` (`adb 1.0.41` / `37.0.3-16887417`) | `~/Library/Android/sdk/platform-tools/adb` (prioritized via `mise` `_.path`) |
-| Gradle / Wrapper | `9.1.0` | `./gradlew` (and `gradle = "9.1.0"` in `mise.toml`) |
+| Gradle / Wrapper | `9.9.3` | `./gradlew` (and `gradle = "9.9.3"` in `mise.toml`) |
 | Android Gradle Plugin | `9.0.1` | `gradle/libs.versions.toml` (built-in Kotlin) |
 | JUnit | `4.13.2` | `app/build.gradle.kts` (`testImplementation`) |
-| Git | `2.56.1` | Graphify hooks installed in `.git/hooks/` |
-| Python (Graphify venv) | Python `3.13` (system `/usr/bin/python3`: `3.9.6`) | Managed via `uv` (`0.13.13` from `mise`) |
-| Graphify (`graphifyy`) | `0.9.123` | `~/.local/bin/graphify` (`uv tool`) |
+| XERJ | `1.0.0-rc.105` | `~/.local/bin/xerj`, launchd service (`org.xerj.node`) with data at `~/.xerj/data` |
 
 ## 2. Reproducing Setup from Scratch
 
@@ -37,7 +35,7 @@ This document records installed tool versions and steps to reproduce the develop
      "{{env.HOME}}/Library/Android/sdk/emulator"
    ]
    ```
-3. Install project tools from `mise.toml` (JDK 17, Gradle 9.1.0, Android CLI, uv):
+3. Install project tools from `mise.toml` (JDK 17, Gradle 9.9.3, Android CLI, uv):
    ```bash
    mise trust
    mise install
@@ -57,31 +55,20 @@ This document records installed tool versions and steps to reproduce the develop
    mise run test
    ```
 
-### B. Graphify
-1. Install `graphifyy` (PyPI, double `y`) via `uv`:
+### B. XERJ
+1. Run the local XERJ node as a background service storing data in `~/.xerj/data`:
    ```bash
-   uv tool install graphifyy
+   mkdir -p ~/.xerj/state/tactile
+   xerj service install --insecure --port 9200 --data-dir "$HOME/.xerj/data"
    ```
-2. Install project integration and Git hooks in repo root:
+2. Index this repository under the `tactile` prefix (keeping autoindex state outside the repo in `~/.xerj/state/tactile`):
    ```bash
-   graphify install --project --platform antigravity
-   graphify hook install
-   ```
-3. Extract the initial code graph (local, no API key):
-   ```bash
-   graphify extract . --code-only
-   graphify cluster-only . --no-label --no-viz
+   xerj autoindex . --url http://127.0.0.1:9200 --prefix tactile --state-dir "$HOME/.xerj/state/tactile" --progress plain
    ```
 
-### C. Graphify File Coverage
-- **Fully covered (AST symbols):** `.kt` files and Python scripts under `.agents/skills/r8-analyzer/scripts/`.
-- **Indexed as files, 0 AST symbols:** `.kts` files (`build.gradle.kts`, `app/build.gradle.kts`, `settings.gradle.kts`).
-- **Not covered (skipped by AST extractor):** `AndroidManifest.xml` and all XML resources under `app/src/main/res/`. Read these directly when relevant.
-
-### D. Installed Skills (`.agents/skills/`)
+### C. Installed Skills (`.agents/skills/`)
 - Official (`android skills add <id> --project=. --agent=antigravity`): `android-cli`, `r8-analyzer`.
-- Graphify (`graphify install --project --platform antigravity`): `graphify`.
-- Project custom skills: `graphify-first`, `android-build-deploy`, `perf-check`, `coloros-check`.
+- Project custom skills: `xerj-first`, `android-build-deploy`, `perf-check`, `coloros-check`.
 
 ## 3. Device / Emulator Verification
 
