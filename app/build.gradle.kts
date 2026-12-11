@@ -13,7 +13,7 @@ android {
         minSdk = 30
         targetSdk = 30
         versionCode = 1
-        versionName = "0.1.0" // x-release-please-version
+        versionName = "0.1.1" // x-release-please-version
     }
 
     val keystorePropsFile = rootProject.file("keystore.properties")
