@@ -6,7 +6,9 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.PixelFormat
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.provider.Settings
 import android.view.Gravity
 import android.view.MotionEvent
@@ -33,6 +35,8 @@ class OverlayService : Service() {
     private var panelWrapperView: FrameLayout? = null
     private var panelParams: WindowManager.LayoutParams? = null
     private var snapAnimator: ValueAnimator? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private val panelAutoHideRunnable = Runnable { hideMiniPanel() }
 
     override fun onCreate() {
         super.onCreate()
@@ -295,7 +299,8 @@ class OverlayService : Service() {
                 volumeController = volumeController,
                 showCloseButton = false,
                 showLabels = false,
-                onClose = { hideMiniPanel() }
+                onClose = { hideMiniPanel() },
+                onAdjusted = { scheduleMiniPanelAutoHide() }
             )
         }
         wrapper.addView(
@@ -347,8 +352,16 @@ class OverlayService : Service() {
                 setPanelOpen(true)
                 visibility = View.GONE
             }
+            scheduleMiniPanelAutoHide()
         } catch (_: RuntimeException) {
             hideMiniPanel()
+        }
+    }
+
+    private fun scheduleMiniPanelAutoHide() {
+        mainHandler.removeCallbacks(panelAutoHideRunnable)
+        if (panelWrapperView != null) {
+            mainHandler.postDelayed(panelAutoHideRunnable, PANEL_AUTO_HIDE_DELAY_MS)
         }
     }
 
@@ -370,6 +383,7 @@ class OverlayService : Service() {
     }
 
     private fun hideMiniPanel() {
+        mainHandler.removeCallbacks(panelAutoHideRunnable)
         val wrapper = panelWrapperView
         panelWrapperView = null
         panelParams = null
@@ -455,6 +469,7 @@ class OverlayService : Service() {
 
         private const val EDGE_MARGIN_DP = 8
         private const val SNAP_ANIM_DURATION_MS = 180L
+        private const val PANEL_AUTO_HIDE_DELAY_MS = 3000L
 
         fun shouldRun(
             notificationEnabled: Boolean,

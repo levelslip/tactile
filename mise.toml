@@ -1,6 +1,6 @@
 [tools]
 java = "temurin-17.0.21.1+2"
-gradle = "9.1.0"
+gradle = "9.9.3"
 android-cli = "latest"
 uv = "latest"
 
