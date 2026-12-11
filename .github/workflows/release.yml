@@ -43,7 +43,7 @@ jobs:
 
       - name: Checkout Release PR branch
         if: ${{ steps.pr.outputs.branch != '' }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.pr.outputs.branch }}
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
@@ -126,7 +126,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout release tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
           fetch-depth: 0
