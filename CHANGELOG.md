@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/levelslip/tactile/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* auto-hide volume overlay after idle ([e8a7411](https://github.com/levelslip/tactile/commit/e8a7411ee3da92a28ef91c38a267c55c38d873bd))
+* auto-hide volume overlay after idle ([823ba82](https://github.com/levelslip/tactile/commit/823ba82fd94fd8ff724e6a65eb883a685cb8281d))
+
 ## 0.1.0 (2026-12-04)
 
 
